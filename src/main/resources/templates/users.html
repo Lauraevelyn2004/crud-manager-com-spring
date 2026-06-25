@@ -2,16 +2,30 @@
 <html xmlns:th="http://www.thymeleaf.org"
       xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 	<head>
-		<div th:replace="cabecalho :: head"></div>
-		
+		<div th:replace="~{cabecalho :: head}"></div>
 		<title>Crud Manager - Usuários</title>
 	</head>
 	<body>
+		<div th:replace="~{cabecalho :: menu}"></div>
+
 		<div class="container my-2">
 			<h1>Usuários</h1>
+			
+			<div th:if="${mensagemSucesso}" class="alert alert-success alert-dismissible fade show" role="alert">
+				<span th:text="${mensagemSucesso}"></span>
+				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+			<div th:if="${mensagemErro}" class="alert alert-danger alert-dismissible fade show" role="alert">
+				<span th:text="${mensagemErro}"></span>
+				<button type="button" class="close" data-dismiss="alert" aria-label="Close">
+					<span aria-hidden="true">&times;</span>
+				</button>
+			</div>
+
 			<div>				
-				<a class="btn btn-primary btn-sm mb-3 float-right"
-				   th:href="@{/users/form}">
+				<a class="btn btn-primary btn-sm mb-3 float-right" th:href="@{/users/form}">
 		   			Adicionar Usuário
         		</a>
 			</div>
@@ -32,13 +46,11 @@
 						<td th:text="${user.gender}"></td>
 						<td th:text="${user.address.place + ', nº: ' + user.address.number + ', CEP: ' + user.address.zipCode}"></td>
 						<td>
-							<a class="btn btn-primary"
-							   th:href="@{/users/{id}(id=${user.id})}">
+							<a class="btn btn-primary btn-sm" th:href="@{/users/{id}(id=${user.id})}">
 								Alterar
 							</a>
-							
-							<a class="btn btn-danger"
-							   th:href="@{/users/delete/{id}(id=${user.id})}">
+							<a class="btn btn-danger btn-sm" th:href="@{/users/delete/{id}(id=${user.id})}"
+							   onclick="return confirm('Deseja realmente excluir este usuário?');">
 								Excluir
 							</a>			
 						</td>

@@ -2,7 +2,6 @@ package br.edu.ifsuldeminas.mch.webii.crudmanager.spring.controllers;
 
 import java.util.List;
 import java.util.Optional;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -11,7 +10,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
-
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import br.edu.ifsuldeminas.mch.webii.crudmanager.spring.model.entities.Address;
 import br.edu.ifsuldeminas.mch.webii.crudmanager.spring.model.entities.User;
 import br.edu.ifsuldeminas.mch.webii.crudmanager.spring.model.repositories.AdrressRepository;
@@ -29,24 +28,18 @@ public class UserController {
 	
 	@GetMapping("/users")
 	public String listUsers(Model model) {
-		
 		List<User> users = userRepository.findAll();
 		model.addAttribute("usuarios", users);
-		
-		return "users.html";
+		return "users";
 	}
 	
 	@GetMapping("/users/form")
-	public String userForm(@ModelAttribute("user") 
-	                       User user) {
+	public String userForm(@ModelAttribute("user") User user) {
 		return "user_form";
 	}
 	
 	@PostMapping("/users/save")
-	public String userSave(@ModelAttribute("user")
-						   @Valid
-	                       User user,
-	                       BindingResult errors) {
+	public String userSave(@ModelAttribute("user") @Valid User user, BindingResult errors, RedirectAttributes redirectAttributes) {
 		if (errors.hasErrors())
 			return "user_form";
 		
@@ -54,39 +47,29 @@ public class UserController {
 		addressRepository.flush();
 		userRepository.save(user);
 		
+		redirectAttributes.addFlashAttribute("mensagemSucesso", "Usuário salvo com sucesso!");
 		return "redirect:/users";
 	}
 	
 	@GetMapping("/users/{id}")
-	public String userUpdate(@PathVariable("id") 
-	                         Integer id,
-	                         Model model) {
-		
+	public String userUpdate(@PathVariable("id") Integer id, Model model) {
 		Optional<User> userOpt = userRepository.findById(id);
-		
-		User user = null;
-		if (userOpt.isPresent())
-			user = userOpt.get();
-		
+		User user = userOpt.orElse(null);
 		model.addAttribute("user", user);
-		
 		return "user_form";
 	}
 	
 	@GetMapping("/users/delete/{id}")
-	public String userDelete(@PathVariable("id") 
-	                         Integer id) {
-		
+	public String userDelete(@PathVariable("id") Integer id, RedirectAttributes redirectAttributes) {
 		Optional<User> userOpt = userRepository.findById(id);
-
 		if (userOpt.isPresent()) {
 			Address address = userOpt.get().getAddress();
-			
 			userRepository.delete(userOpt.get());
 			addressRepository.delete(address);
-        }
-
-		
+			redirectAttributes.addFlashAttribute("mensagemSucesso", "Usuário excluído com sucesso!");
+		} else {
+			redirectAttributes.addFlashAttribute("mensagemErro", "Usuário não encontrado.");
+		}
 		return "redirect:/users";
 	}
 }

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <div th:replace="~{cabecalho :: head}"></div>
+    <title>Controle de Estoque - Home</title>
+</head>
+<body>
+    <div th:replace="~{cabecalho :: menu}"></div>
+    <div class="container">
+        <div class="jumbotron mt-3">
+            <h1>Sistema de Controle de Estoque</h1>
+            <p class="lead">Utilize o menu superior para navegar e gerenciar os dados do sistema.</p>
+            <hr class="my-4">
+            <div class="row">
+                <div class="col-sm-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Usuários</h5>
+                            <a th:href="@{/users}" class="btn btn-primary">Gerenciar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Categorias</h5>
+                            <a th:href="@{/categorias}" class="btn btn-primary">Gerenciar</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-4">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="card-title">Produtos</h5>
+                            <a th:href="@{/produtos}" class="btn btn-primary">Gerenciar</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+	<div th:replace="~{cabecalho :: head}"></div>
+	<title>Estoque - Formulário Categoria</title>
+</head>
+<body>
+	<div th:replace="~{cabecalho :: menu}"></div>
+	<div class="container my-2">
+		<h2>Cadastro de Categoria</h2>
+		<form th:action="@{/categorias/save}" method="POST" th:object="${categoria}">
+			<input type="hidden" th:field="*{id}">
+			
+			<div class="form-group col-6">
+				<label>Código Identificador:</label>
+				<input type="text" class="form-control" th:field="*{codigo}" placeholder="Ex: ELETRO">
+				<span class="text-danger" th:if="${#fields.hasErrors('codigo')}" th:errors="*{codigo}"></span>
+			</div>
+			
+			<div class="form-group col-6">
+				<label>Nome:</label>
+				<input type="text" class="form-control" th:field="*{nome}" placeholder="Nome da categoria">
+				<span class="text-danger" th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}"></span>
+			</div>
+			
+			<div class="form-group col-6">
+				<label>Descrição:</label>
+				<input type="text" class="form-control" th:field="*{descricao}" placeholder="Breve descrição">
+				<span class="text-danger" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}"></span>
+			</div>
+			
+			<button type="submit" class="btn btn-info ml-3">Salvar</button>
+		</form>
+		<hr>
+		<a class="ml-3" th:href="@{/categorias}">Voltar para Lista</a>
+	</div>
+</body>
+</html>

@@ -17,4 +17,25 @@
 	        integrity="sha256-T0Vest3yCU7pafRw9r+settMBX6JkKN06dqBnpQ8d30="
 	        crossorigin="anonymous">
 	</script>
+
+	<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.bundle.min.js"
+			integrity="sha384-LtrjvnR4Twt/qOuYxE721u19sVFLVSA4hf/rRt6PrZTmiPltdZcI7q7PXQBYTKyf"
+			crossorigin="anonymous">
+	</script>
+</th:block>
+
+<th:block th:fragment="menu">
+	<nav class="navbar navbar-expand-lg navbar-dark bg-dark mb-4">
+		<a class="navbar-brand" th:href="@{/}">CRUD Manager</a>
+		<div class="collapse navbar-collapse">
+			<ul class="navbar-nav mr-auto">
+				<li class="nav-item"><a class="nav-link" th:href="@{/users}">Usuários</a></li>
+				<li class="nav-item"><a class="nav-link" th:href="@{/categorias}">Categorias</a></li>
+				<li class="nav-item"><a class="nav-link" th:href="@{/produtos}">Produtos</a></li>
+			</ul>
+			<form th:action="@{/logout}" method="POST" class="form-inline my-2 my-lg-0">
+				<button class="btn btn-outline-danger my-2 my-sm-0" type="submit">Sair</button>
+			</form>
+		</div>
+	</nav>
 </th:block>
